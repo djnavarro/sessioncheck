@@ -45,7 +45,7 @@ sessionstate()
 #> • system              x86_64, linux-gnu
 #> • ui                  non-interactive
 #> • tz                  UTC
-#> • date                2026-09-13
+#> • date                2026-09-16
 #> 
 #> ─ Locale ───────────────────────────────────────────────────────────────────────
 #> • language            en-US
@@ -66,12 +66,12 @@ sessionstate()
 #> • working directory   /home/runner/work/sessioncheck/sessioncheck/vignettes/articles
 #> 
 #> ─ Git ──────────────────────────────────────────────────────────────────────────
-#> • commit sha          230de6c3b41df63ccc74b3d4d118b461c72875c7
+#> • commit sha          9d799e7fd1e5d601a2d6a43981ee08fbabb6a6cf
 #> • dirty               FALSE
 #> 
 #> ─ Timing ───────────────────────────────────────────────────────────────────────
-#> • captured at         2026-09-13 11:23:17 UTC
-#> • session uptime      0.806 sec
+#> • captured at         2026-09-16 23:15:58 UTC
+#> • session uptime      0.82 sec
 #> 
 #> ─ RNG state ────────────────────────────────────────────────────────────────────
 #> • kind                Mersenne-Twister
@@ -267,7 +267,7 @@ print(sessionstate(), machine = character(0), globalenv = "class")
 #> • system              x86_64, linux-gnu
 #> • ui                  non-interactive
 #> • tz                  UTC
-#> • date                2026-09-13
+#> • date                2026-09-16
 #> 
 #> ─ Locale ───────────────────────────────────────────────────────────────────────
 #> • language            en-US
@@ -285,12 +285,12 @@ print(sessionstate(), machine = character(0), globalenv = "class")
 #> ─ Machine ──────────────────────────────────────────────────────────────────────
 #> 
 #> ─ Git ──────────────────────────────────────────────────────────────────────────
-#> • commit sha          230de6c3b41df63ccc74b3d4d118b461c72875c7
+#> • commit sha          9d799e7fd1e5d601a2d6a43981ee08fbabb6a6cf
 #> • dirty               FALSE
 #> 
 #> ─ Timing ───────────────────────────────────────────────────────────────────────
-#> • captured at         2026-09-13 11:23:17 UTC
-#> • session uptime      0.924 sec
+#> • captured at         2026-09-16 23:15:58 UTC
+#> • session uptime      0.942 sec
 #> 
 #> ─ RNG state ────────────────────────────────────────────────────────────────────
 #> • kind                Mersenne-Twister

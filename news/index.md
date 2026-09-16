@@ -2,6 +2,8 @@
 
 ## sessioncheck 0.2.0
 
+CRAN release: 2026-09-13
+
 ### Improvements
 
 - Formatted output (from [`print()`](https://rdrr.io/r/base/print.html),

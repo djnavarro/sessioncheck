@@ -230,7 +230,7 @@ print(session_state, packages = "package", globalenv = "class", machine = charac
 #> • system              x86_64, linux-gnu
 #> • ui                  non-interactive
 #> • tz                  UTC
-#> • date                2026-09-13
+#> • date                2026-09-16
 #> 
 #> ─ Locale ───────────────────────────────────────────────────────────────────────
 #> • language            en-US
@@ -248,12 +248,12 @@ print(session_state, packages = "package", globalenv = "class", machine = charac
 #> ─ Machine ──────────────────────────────────────────────────────────────────────
 #> 
 #> ─ Git ──────────────────────────────────────────────────────────────────────────
-#> • commit sha          230de6c3b41df63ccc74b3d4d118b461c72875c7
+#> • commit sha          9d799e7fd1e5d601a2d6a43981ee08fbabb6a6cf
 #> • dirty               FALSE
 #> 
 #> ─ Timing ───────────────────────────────────────────────────────────────────────
-#> • captured at         2026-09-13 11:23:08 UTC
-#> • session uptime      0.826 sec
+#> • captured at         2026-09-16 23:15:49 UTC
+#> • session uptime      1.108 sec
 #> 
 #> ─ RNG state ────────────────────────────────────────────────────────────────────
 #> • kind                Mersenne-Twister
