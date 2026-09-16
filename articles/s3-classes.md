@@ -252,8 +252,8 @@ print(session_state, packages = "package", globalenv = "class", machine = charac
 #> • dirty               FALSE
 #> 
 #> ─ Timing ───────────────────────────────────────────────────────────────────────
-#> • captured at         2026-09-16 23:15:49 UTC
-#> • session uptime      1.108 sec
+#> • captured at         2026-09-16 23:17:39 UTC
+#> • session uptime      0.84 sec
 #> 
 #> ─ RNG state ────────────────────────────────────────────────────────────────────
 #> • kind                Mersenne-Twister

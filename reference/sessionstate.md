@@ -311,8 +311,8 @@ sessionstate()
 #> • dirty               FALSE
 #> 
 #> ─ Timing ───────────────────────────────────────────────────────────────────────
-#> • captured at         2026-09-16 23:15:42 UTC
-#> • session uptime      8.189 sec
+#> • captured at         2026-09-16 23:17:32 UTC
+#> • session uptime      8.861 sec
 #> 
 #> ─ RNG state ────────────────────────────────────────────────────────────────────
 #> • kind                Mersenne-Twister
