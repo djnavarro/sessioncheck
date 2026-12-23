@@ -44,6 +44,10 @@
   sub("([0-9a-f]{7})[0-9a-f]{33}", "\\1", x)
 }
 
+.or_placeholder <- function(val, placeholder) {
+  if (is.null(val) || length(val) == 0L || is.na(val) || !nzchar(val)) placeholder else val
+}
+
 # formats raw byte counts (as captured by .get_globalenv_info()) into
 # human-readable units for display, reusing base R's object_size formatting
 # rather than hand-rolling KB/MB thresholds
@@ -91,8 +95,9 @@ format.sessioncheck_sessionstate <- function(x, platform = NULL, locale = NULL, 
   locale_lines <- c(.rule("Locale"), locale_all[locale_fields])
 
   matrix_all <- c(
-    blas   = .bullet_line(sprintf("%-20s%s", "BLAS", mx$blas)),
-    lapack = .bullet_line(sprintf("%-20s%s", "LAPACK", mx$lapack))
+    blas           = .bullet_line(sprintf("%-20s%s", "BLAS", .or_placeholder(mx$blas, "(unknown)"))),
+    lapack         = .bullet_line(sprintf("%-20s%s", "LAPACK", .or_placeholder(mx$lapack, "(unknown)"))),
+    lapack_version = .bullet_line(sprintf("%-20s%s", "LAPACK version", .or_placeholder(mx$lapack_version, "(unknown)")))
   )
   matrix <- .resolve_field_selection(matrix, "sessionstate_matrix", NULL)
   matrix_fields <- .select_fields(names(matrix_all), matrix, "matrix")

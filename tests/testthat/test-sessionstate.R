@@ -756,6 +756,69 @@ test_that("format.sessioncheck_sessionstate() restricts matrix fields when reque
   txt <- format(x, matrix = "blas")
   expect_match(txt, "BLAS", fixed = TRUE)
   expect_no_match(txt, "LAPACK", fixed = TRUE)
+
+  txt_ver <- format(x, matrix = "lapack_version")
+  expect_match(txt_ver, "LAPACK version", fixed = TRUE)
+  expect_no_match(txt_ver, "BLAS", fixed = TRUE)
+})
+
+test_that(".get_matrix_info() records paths and lapack_version when present", {
+  local_mocked_bindings(
+    extSoftVersion = function() c(BLAS = "/usr/lib/libblas.so"),
+    La_library = function() "/usr/lib/liblapack.so",
+    La_version = function() "3.12.0",
+    .package = "base"
+  )
+  expect_identical(
+    .get_matrix_info(),
+    list(blas = "/usr/lib/libblas.so", lapack = "/usr/lib/liblapack.so", lapack_version = "3.12.0")
+  )
+})
+
+test_that(".get_matrix_info() uses NA when BLAS/LAPACK paths are empty and still records La_version()", {
+  local_mocked_bindings(
+    extSoftVersion = function() c(BLAS = ""),
+    La_library = function() "",
+    La_version = function() "3.12.1",
+    .package = "base"
+  )
+  expect_identical(
+    .get_matrix_info(),
+    list(blas = NA_character_, lapack = NA_character_, lapack_version = "3.12.1")
+  )
+})
+
+test_that(".get_matrix_info() uses NA when La_version() is empty", {
+  local_mocked_bindings(
+    extSoftVersion = function() c(BLAS = ""),
+    La_library = function() "",
+    La_version = function() "",
+    .package = "base"
+  )
+  expect_identical(
+    .get_matrix_info(),
+    list(blas = NA_character_, lapack = NA_character_, lapack_version = NA_character_)
+  )
+})
+
+test_that("format.sessioncheck_sessionstate() prints '(unknown)' for missing BLAS/LAPACK fields and prints LAPACK version", {
+  local_mocked_bindings(
+    .get_matrix_info = function() list(blas = NA_character_, lapack = NA_character_, lapack_version = "3.12.1")
+  )
+  x <- sessionstate()
+  txt <- format(x)
+  expect_match(txt, "BLAS                \\(unknown\\)", fixed = FALSE)
+  expect_match(txt, "LAPACK              \\(unknown\\)", fixed = FALSE)
+  expect_match(txt, "LAPACK version      3\\.12\\.1", fixed = FALSE)
+})
+
+test_that("format.sessioncheck_sessionstate() handles legacy matrix records with empty strings or missing lapack_version", {
+  x <- sessionstate()
+  x$matrix <- list(blas = "", lapack = "")
+  txt <- format(x)
+  expect_match(txt, "BLAS                \\(unknown\\)", fixed = FALSE)
+  expect_match(txt, "LAPACK              \\(unknown\\)", fixed = FALSE)
+  expect_match(txt, "LAPACK version      \\(unknown\\)", fixed = FALSE)
 })
 
 test_that("format.sessioncheck_sessionstate() restricts machine and timing fields when requested", {

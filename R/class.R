@@ -95,8 +95,8 @@ new_sessionstatediff <- function(platform, locale, matrix, document, machine, gi
 #' other classes. See Details for how the default is resolved.
 #' @param matrix For `sessioncheck_sessionstate` objects, an optional character
 #' vector selecting which matrix-products fields to display (from `"blas"`,
-#' `"lapack"`). Defaults to showing all fields. Ignored for other classes.
-#' See Details for how the default is resolved.
+#' `"lapack"`, `"lapack_version"`). Defaults to showing all fields. Ignored for
+#' other classes. See Details for how the default is resolved.
 #' @param document For `sessioncheck_sessionstate` objects, an optional character
 #' vector selecting which document-products fields to display (from
 #' `"pandoc"`, `"quarto"`). Defaults to showing all fields. Ignored for
