@@ -33,10 +33,12 @@
 #' is running.
 #'
 #' @section Matrix:
-#' The `matrix` element records `blas` and `lapack`, the shared libraries
-#' backing R's linear algebra routines (as reported by
-#' [extSoftVersion()] and [La_library()]). Like `locale`, this is split out
-#' from `platform` -- in this case mirroring how base R's
+#' The `matrix` element records `blas` and `lapack` (the shared libraries
+#' backing R's linear algebra routines, as reported by [extSoftVersion()]
+#' and [La_library()], or `NA` when R cannot detect a library path such as
+#' with bundled reference implementations on Windows) and `lapack_version`
+#' (the runtime LAPACK version reported by [La_version()]). Like `locale`,
+#' this is split out from `platform` -- in this case mirroring how base R's
 #' [utils::sessionInfo()] treats "Matrix products" as its own block rather
 #' than nesting it under platform info.
 #'
@@ -275,13 +277,19 @@ sessionstate <- function() {
   )
 }
 
+.na_if_empty <- function(x) {
+  if (is.null(x) || length(x) == 0L || is.na(x) || !nzchar(x)) return(NA_character_)
+  unname(x)
+}
+
 # split out from .get_platform_info(), mirroring how base R's sessionInfo()
 # treats "Matrix products" as its own block rather than nesting it under
 # platform info
 .get_matrix_info <- function() {
   list(
-    blas   = unname(extSoftVersion()[["BLAS"]]),
-    lapack = La_library()
+    blas           = .na_if_empty(extSoftVersion()["BLAS"]),
+    lapack         = .na_if_empty(La_library()),
+    lapack_version = .na_if_empty(La_version())
   )
 }
 
